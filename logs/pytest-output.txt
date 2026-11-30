@@ -1,0 +1,59 @@
+================================================= test session starts =================================================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0 -- python
+rootdir: .
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-6.0.0, html-4.2.0, playwright-0.10.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+collecting ... collected 43 items
+
+tests/test_constraints_check.py::test_bound_without_unionid_is_rejected PASSED                                   [  2%]
+tests/test_constraints_check.py::test_bound_with_unionid_is_accepted PASSED                                      [  4%]
+tests/test_constraints_check.py::test_revoked_with_or_without_unionid_is_accepted PASSED                         [  6%]
+tests/test_constraints_check.py::test_non_member_identity_requires_company PASSED                                [  9%]
+tests/test_constraints_check.py::test_lead_contact_without_company_is_allowed PASSED                             [ 11%]
+tests/test_constraints_check.py::test_member_identity_enum_is_enforced PASSED                                    [ 13%]
+tests/test_constraints_check.py::test_wechat_bind_status_enum_is_enforced PASSED                                 [ 16%]
+tests/test_constraints_check.py::test_merged_into_is_set_null_when_target_deleted PASSED                         [ 18%]
+tests/test_constraints_primary.py::test_second_primary_in_same_company_is_rejected PASSED                        [ 20%]
+tests/test_constraints_primary.py::test_primary_slot_frees_after_demoting_first_to_staff PASSED                  [ 23%]
+tests/test_constraints_primary.py::test_each_company_can_have_its_own_primary PASSED                             [ 25%]
+tests/test_constraints_primary.py::test_soft_deleted_primary_does_not_block_new_primary PASSED                   [ 27%]
+tests/test_constraints_primary.py::test_staff_rows_do_not_consume_primary_slot PASSED                            [ 30%]
+tests/test_constraints_primary.py::test_promoting_staff_to_primary_when_slot_taken_is_rejected PASSED            [ 32%]
+tests/test_constraints_wechat_unique.py::test_same_unionid_in_same_org_is_rejected PASSED                        [ 34%]
+tests/test_constraints_wechat_unique.py::test_same_unionid_in_different_orgs_is_allowed PASSED                   [ 37%]
+tests/test_constraints_wechat_unique.py::test_soft_deleted_unionid_can_be_reused PASSED                          [ 39%]
+tests/test_constraints_wechat_unique.py::test_multiple_null_unionids_are_allowed PASSED                          [ 41%]
+tests/test_constraints_wechat_unique.py::test_same_mobile_in_same_org_is_rejected PASSED                         [ 44%]
+tests/test_constraints_wechat_unique.py::test_same_mobile_in_different_orgs_is_allowed PASSED                    [ 46%]
+tests/test_e164_and_public_fields.py::TestNormalizeMobile::test_mainland_number_gets_country_code PASSED         [ 48%]
+tests/test_e164_and_public_fields.py::TestNormalizeMobile::test_formatted_us_number_is_cleaned PASSED            [ 51%]
+tests/test_e164_and_public_fields.py::TestNormalizeMobile::test_spaces_and_dashes_are_stripped PASSED            [ 53%]
+tests/test_e164_and_public_fields.py::TestNormalizeMobile::test_00_prefix_is_converted PASSED                    [ 55%]
+tests/test_e164_and_public_fields.py::TestNormalizeMobile::test_already_e164_is_idempotent PASSED                [ 58%]
+tests/test_e164_and_public_fields.py::TestNormalizeMobile::test_none_and_blank_become_none PASSED                [ 60%]
+tests/test_e164_and_public_fields.py::TestNormalizeMobile::test_invalid_values_raise[12345] PASSED               [ 62%]
+tests/test_e164_and_public_fields.py::TestNormalizeMobile::test_invalid_values_raise[abcdefgh] PASSED            [ 65%]
+tests/test_e164_and_public_fields.py::TestNormalizeMobile::test_invalid_values_raise[+0123456789] PASSED         [ 67%]
+tests/test_e164_and_public_fields.py::TestNormalizeMobile::test_invalid_values_raise[1380013800012345678] PASSED [ 69%]
+tests/test_e164_and_public_fields.py::TestNormalizeMobile::test_invalid_values_raise[++8613800000005] PASSED     [ 72%]
+tests/test_e164_and_public_fields.py::TestNormalizeMobile::test_e164_predicate PASSED                            [ 74%]
+tests/test_e164_and_public_fields.py::test_database_rejects_non_e164_mobile PASSED                               [ 76%]
+tests/test_e164_and_public_fields.py::test_public_fields_and_server_defaults_via_orm PASSED                      [ 79%]
+tests/test_e164_and_public_fields.py::test_org_id_is_required PASSED                                             [ 81%]
+tests/test_e164_and_public_fields.py::test_name_is_required PASSED                                               [ 83%]
+tests/test_e164_and_public_fields.py::test_updated_at_changes_on_update PASSED                                   [ 86%]
+tests/test_migration_roundtrip.py::test_upgrade_downgrade_upgrade_roundtrip PASSED                               [ 88%]
+tests/test_migration_roundtrip.py::test_alembic_version_is_0002 PASSED                                           [ 90%]
+tests/test_migration_roundtrip.py::test_alembic_check_reports_no_drift PASSED                                    [ 93%]
+tests/test_migration_roundtrip.py::test_partial_unique_indexes_have_expected_predicates PASSED                   [ 95%]
+tests/test_migration_roundtrip.py::test_foreign_keys_and_checks_are_installed PASSED                             [ 97%]
+tests/test_migration_roundtrip.py::test_downgrade_drops_contact_objects PASSED                                   [100%]
+
+================================================= slowest 5 durations =================================================
+6.74s setup    tests/test_constraints_check.py::test_bound_without_unionid_is_rejected
+1.25s call     tests/test_migration_roundtrip.py::test_upgrade_downgrade_upgrade_roundtrip
+1.17s teardown tests/test_migration_roundtrip.py::test_downgrade_drops_contact_objects
+0.41s setup    tests/test_constraints_check.py::test_lead_contact_without_company_is_allowed
+0.40s setup    tests/test_constraints_wechat_unique.py::test_soft_deleted_unionid_can_be_reused
+================================================= 43 passed in 22.57s =================================================
