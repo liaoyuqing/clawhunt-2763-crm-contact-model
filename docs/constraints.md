@@ -35,6 +35,7 @@ CREATE UNIQUE INDEX uq_crm_contact_org_mobile
 ```text
 duplicate key value violates unique constraint "uq_crm_contact_org_mobile"
 ```
+
 ## 3. 部分唯一索引 `uq_crm_contact_company_primary`
 
 ```sql
@@ -95,6 +96,7 @@ new row for relation "crm_contact" violates check constraint "ck_crm_contact_mob
 ```
 
 放行样例：`+8613800000009`。
+
 ## 7. 枚举值域 CHECK
 
 ```sql
