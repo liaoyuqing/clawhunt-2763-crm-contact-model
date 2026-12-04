@@ -22,6 +22,7 @@ migrations/
 tests/                     5 个测试文件 + conftest（pgserver 起 PG16）
 docs/schema.md             字段表（字段名/类型/可空/默认/约束/说明）
 docs/constraints.md        每条约束的 SQL 形态与拒绝样例
+docs/environment.md        PostgreSQL 16 版本证据（`select version()` 原样输出）与本机环境说明
 scripts/local_pg.py        手动起内嵌 PG16 并打印 CRM_DATABASE_URL
 logs/pytest-output.txt     最近一次全量测试的原始输出
 ```
@@ -33,8 +34,15 @@ python -m pip install -r requirements.txt
 ```
 
 依赖：`SQLAlchemy>=2.0.30`、`alembic>=1.13`、`psycopg[binary]>=3.2`、`pytest>=8`，测试另需 `pgserver`。
-本机实测版本：Python 3.11.9、SQLAlchemy 2.0.36、psycopg 3.2.3、alembic 1.13.3、pgserver 自带
-PostgreSQL 16.2。不需要预装系统 PostgreSQL，也不需要 Docker。
+本机实测版本：Python 3.11.9、SQLAlchemy 2.0.36、psycopg 3.2.3、alembic 1.14.0、pytest 8.4.2、
+pgserver 0.1.4 自带 PostgreSQL 16.2。不需要预装系统 PostgreSQL，也不需要 Docker。
+
+输入与输出：
+
+* **输入**：`CRM_DATABASE_URL`（指向任意 PostgreSQL 16 实例，只从环境变量读取）；跑测试时无需外部输入，
+  `tests/conftest.py` 自动起内嵌实例并建 `crm_contact_test` 库。
+* **输出**：Alembic 生成的 `crm_company` / `crm_contact` DDL、pytest 报告与 `logs/pytest-output.txt`
+  （最近一次全量原始输出）、`docs/schema.md` 与 `docs/constraints.md`（字段与约束清单）。
 
 ## 运行
 
@@ -60,15 +68,16 @@ CHECK 的组合。SQLite 没有部分唯一索引语义，`ON DELETE SET NULL`�
 python scripts/local_pg.py
 
 # 终端 2：把打印出的 URL 写进环境变量，再跑迁移
-#   PowerShell: $env:CRM_DATABASE_URL = "postgresql+psycopg://postgres:@127.0.0.1:<port>/postgres"
-#   bash:       export CRM_DATABASE_URL="postgresql+psycopg://postgres:@127.0.0.1:<port>/postgres"
+# 终端 2：把脚本打印的 URL 换成 psycopg 驱动（scheme 改成 postgresql+psycopg），写入环境变量
+#   PowerShell: $env:CRM_DATABASE_URL = "postgresql+psycopg://postgres:@<db-host>:<db-port>/postgres"
+#   bash:       export CRM_DATABASE_URL="postgresql+psycopg://postgres:@<db-host>:<db-port>/postgres"
 python -m alembic upgrade head
 python -m alembic check          # 期望：No new upgrade operations detected.
 python -m alembic downgrade base # 往返验证
 ```
 
-`alembic.ini` 里的 `sqlalchemy.url` 只是本地默认值，真实连接串一律从 `CRM_DATABASE_URL` 读取，
-仓库里没有任何口令。也可以把 `CRM_DATABASE_URL` 指向任意 PostgreSQL 16 实例。
+`alembic.ini` 里的 `sqlalchemy.url` 只是保留域名下的模板值（`db.invalid`，不可解析），真实连接串一律从
+`CRM_DATABASE_URL` 读取，仓库里没有任何口令。也可以把 `CRM_DATABASE_URL` 指向任意 PostgreSQL 16 实例。
 
 > Windows 提示：`pgserver` 的 `initdb` 在**非 ASCII 路径**下会因输出解码失败而报
 > `UnicodeDecodeError`，所以 `scripts/local_pg.py` 默认把数据目录放在系统临时目录；
@@ -112,7 +121,7 @@ python -m alembic downgrade base # 往返验证
 | `tests/test_constraints_wechat_unique.py` | AC4：同 org 同 unionid 被拒、跨 org 可共存、软删除可复用、mobile 唯一性同规则 |
 | `tests/test_e164_and_public_fields.py` | 手机号规范化/拒绝、库层兜底、公共字段默认值与时间戳时区 |
 
-最近一次全量结果（原始输出见 `logs/pytest-output.txt`）：**43 passed in 22.57s**（首跑要等 pgserver 初始化，耗时有几秒浮动）。
+最近一次全量结果（原始输出见 `logs/pytest-output.txt`）：**43 passed in 25.12s**（首跑要等 pgserver 初始化，耗时有几秒浮动）。
 
 ## 已知边界与对接点
 
