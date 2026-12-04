@@ -67,8 +67,7 @@ CHECK 的组合。SQLite 没有部分唯一索引语义，`ON DELETE SET NULL`�
 # 终端 1：起一个临时 PG16，打印 URL（Ctrl+C 停止）
 python scripts/local_pg.py
 
-# 终端 2：把打印出的 URL 写进环境变量，再跑迁移
-# 终端 2：把脚本打印的 URL 换成 psycopg 驱动（scheme 改成 postgresql+psycopg），写入环境变量
+# 终端 2：把脚本打印的 URL 换成 psycopg 驱动（scheme 改成 postgresql+psycopg），写入环境变量，再跑迁移
 #   PowerShell: $env:CRM_DATABASE_URL = "postgresql+psycopg://postgres:@<db-host>:<db-port>/postgres"
 #   bash:       export CRM_DATABASE_URL="postgresql+psycopg://postgres:@<db-host>:<db-port>/postgres"
 python -m alembic upgrade head
